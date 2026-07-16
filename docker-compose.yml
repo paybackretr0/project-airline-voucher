@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    working_dir: /app
+    command: >
+      sh -c "
+        sed -i '/^DB_DATABASE=/d' .env && echo 'DB_DATABASE=/app/database/vouchers.db' >> .env &&
+        sed -i 's|^SESSION_DRIVER=.*|SESSION_DRIVER=file|' .env &&
+        sed -i 's|^QUEUE_CONNECTION=.*|QUEUE_CONNECTION=sync|' .env &&
+        sed -i 's|^CACHE_STORE=.*|CACHE_STORE=file|' .env &&
+        php artisan key:generate --force &&
+        php artisan migrate --force &&
+        php artisan serve --host=0.0.0.0 --port=8000
+      "
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      VITE_API_PROXY_TARGET: http://backend:8000
+    depends_on:
+      - backend
