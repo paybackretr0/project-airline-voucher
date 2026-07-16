@@ -10,6 +10,7 @@ services:
     working_dir: /app
     command: >
       sh -c "
+        [ ! -d vendor ] && composer install --no-interaction --prefer-dist;
         [ ! -f .env ] && cp .env.example .env;
         sed -i '/^DB_DATABASE=/d' .env;
         echo 'DB_DATABASE=/app/database/vouchers.db' >> .env;

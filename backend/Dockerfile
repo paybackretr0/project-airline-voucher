@@ -12,8 +12,4 @@ RUN docker-php-ext-install pdo_sqlite
 
 WORKDIR /app
 
-COPY . .
-
-RUN composer install --no-interaction --prefer-dist
-
 EXPOSE 8000
