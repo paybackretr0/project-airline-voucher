@@ -80,6 +80,7 @@ The API will be available at `http://localhost:8000`.
 ### Running Tests
 
 ```bash
+git clone https://github.com/paybackretr0/project-airline-voucher.git project
 cd backend
 php artisan test
 ```
@@ -87,6 +88,7 @@ php artisan test
 ## Frontend Setup
 
 ```bash
+git clone https://github.com/paybackretr0/project-airline-voucher.git 
 cd frontend
 
 # Install dependencies (already done)
@@ -125,7 +127,7 @@ SQLite database file: `backend/database/vouchers.db`
 
 ```bash
 # Clone the repository
-git clone <repo-url> project
+git clone https://github.com/paybackretr0/project-airline-voucher.git project
 cd project
 
 # Build and start both services (make sure your docker desktop already running)
