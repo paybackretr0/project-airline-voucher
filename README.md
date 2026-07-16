@@ -121,33 +121,53 @@ The Vite dev server proxies `/api` requests to `http://localhost:8000`.
 
 SQLite database file: `backend/database/vouchers.db`
 
-## Docker
-
-### Option A — Root docker-compose.yml (Both Services)
-
-Satu `docker-compose.yml` di root project menjalankan backend dan frontend bersamaan.
+## Docker (Quick Start)
 
 ```bash
-# Build dan jalankan kedua service
+# Clone the repository
+git clone <repo-url> project
+cd project
+
+# Build and start both services (make sure your docker desktop already running)
 docker compose up -d --build
-
-# Lihat log
-docker compose logs -f
-
-# Hentikan semua service
-docker compose down
 ```
+
+That's it. The startup script inside the container:
+
+1. Creates `.env` from `.env.example` if it doesn't exist
+2. Sets `DB_DATABASE`, `SESSION_DRIVER`, `QUEUE_CONNECTION`, and `CACHE_STORE`
+3. Generates the application key
+4. Runs database migrations
+
+No manual `.env` editing or `composer install` needed.
 
 | Service  | URL                     |
 | -------- | ----------------------- |
 | Backend  | `http://localhost:8000` |
 | Frontend | `http://localhost:5173` |
 
-Vite proxy di dalam container otomatis mengarahkan `/api` ke service `backend:8000`.
+### Useful Commands
 
-### Option B — Laravel Sail (Backend Only)
+```bash
+# View logs
+docker compose logs -f
 
-Sail sudah tersedia di project backend (`compose.yaml`). Untuk menjalankan backend sendiri via Sail:
+# Stop services
+docker compose down
+
+# Rebuild after changes
+docker compose up -d --build
+
+# Run artisan commands
+docker compose exec backend php artisan test
+
+# Access backend shell
+docker compose exec backend sh
+```
+
+### Laravel Sail (Backend Only)
+
+Laravel Sail is also available inside `backend/` for running the backend independently:
 
 ```bash
 cd backend
