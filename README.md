@@ -47,6 +47,7 @@ project/
 ## Backend Setup
 
 ```bash
+git clone https://github.com/paybackretr0/project-airline-voucher.git
 cd backend
 
 # Install dependencies (already done)
@@ -80,7 +81,6 @@ The API will be available at `http://localhost:8000`.
 ### Running Tests
 
 ```bash
-git clone https://github.com/paybackretr0/project-airline-voucher.git project
 cd backend
 php artisan test
 ```
@@ -88,7 +88,7 @@ php artisan test
 ## Frontend Setup
 
 ```bash
-git clone https://github.com/paybackretr0/project-airline-voucher.git 
+git clone https://github.com/paybackretr0/project-airline-voucher.git
 cd frontend
 
 # Install dependencies (already done)
@@ -123,7 +123,7 @@ The Vite dev server proxies `/api` requests to `http://localhost:8000`.
 
 SQLite database file: `backend/database/vouchers.db`
 
-## Docker (Quick Start)
+## Docker (Quick Start - RECOMMENDED)
 
 ```bash
 # Clone the repository
